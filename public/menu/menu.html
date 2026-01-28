@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hexágonos Circulares</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .circle-container {
+      position: relative;
+      width: 100vmin;
+      height: 100vmin;
+      max-width: 600px;
+      max-height: 600px;
+    }
+
+    .hex-wrapper {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    .hex-btn {
+      width: 110px;
+      height: 63px;
+      background-color: orange;
+      clip-path: polygon(
+        50% 0%, 93% 25%, 93% 75%,
+        50% 100%, 7% 75%, 7% 25%
+      );
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transform-origin: center center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 50px;
+      text-transform: uppercase;
+      font-size: 12px;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    .hex-btn:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 15px rgba(2, 2, 2, 0.5);
+    }
+
+    .hex-btn:active {
+      transform: scale(0.95);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .hex-central {
+      width: 275px;
+      height: 250px;
+      font-size: 18px;
+      padding: 5px;
+      z-index: 10;
+    }
+
+    /* Colores personalizados */
+    .c1 { background-color: #f39c12; }
+    .c2 { background-color: #f1c40f; }
+    .c3 { background-color: #e67e22; }
+    .c4 { background-color: #e74c3c; }
+    .c5 { background-color: #c0392b; }
+    .c6 { background-color: #8e44ad; }
+    .c7 { background-color: #2980b9; }
+    .c8 { background-color: #16a085; }
+    .c9 { background-color: #27ae60; }
+    .c10 { background-color: #2c3e50; }
+    .c11 { background-color: #34495e; }
+    .c12 { background-color: #9b59b6; }
+
+    @media (max-width: 500px) {
+      .hex-btn {
+        width: 80px;
+        height: 45px;
+        font-size: 10px;
+      }
+      .hex-central {
+        width: 10px;
+        height: 70px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="circle-container" id="container">
+    <div class="hex-wrapper" style="left: 50%; top: 50%;">
+      <div class="hex-btn hex-central">ÁREA DE<br>JURÍDICO</div>
+    </div>    
+  </div>
+
+  <script>
+    const labels = [
+      'CONTRATOS', 'REPUVE', 'PROFECO', 'PROTECCIÓN CIVIL',
+      'SEMOVI', 'PROYECTOS', 'MONITOREO', 'IMPI',
+      'GESTIÓN', 'CONTABILIDAD', "TIC'S", 'INVEA'
+    ];
+
+    const container = document.getElementById('container');
+    const radius = 40; // en porcentaje
+    const centerX = 50;
+    const centerY = 50;
+
+    labels.forEach((label, i) => {
+      const angle = (i / labels.length) * 2 * Math.PI;
+      const x = centerX + radius * Math.cos(angle);
+      const y = centerY + radius * Math.sin(angle);
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'hex-wrapper';
+      wrapper.style.left = `${x}%`;
+      wrapper.style.top = `${y}%`;
+
+      const hex = document.createElement('div');
+      hex.className = `hex-btn c${(i % 12) + 1}`;
+      hex.textContent = label;
+      hex.onclick = () => alert('Has presionado: ' + label);
+
+      wrapper.appendChild(hex);
+      container.appendChild(wrapper);
+    });
+  </script>
+</body>
+</html>

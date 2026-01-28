@@ -1,0 +1,49 @@
+<section class="box">
+    <h2>Subir Nuevo Documento</h2>
+    <p class="sub">Selecciona un proyecto y la tarea relacionada.</p>
+
+    <form id="form-doc" class="formulario-documento" enctype="multipart/form-data">
+        <input type="hidden" id="proyecto_id" name="proyecto_id">
+        <input type="hidden" id="tarea_id" name="tarea_id">
+
+        <!-- Proyectos Listado -->
+        <label>Proyecto</label>
+        <select id="sel_proyecto" required>
+            <option value="">Seleccionar proyecto</option>
+        </select>        
+
+        <!-- Tareas Listados -->
+        <label>Tarea</label>
+        <select id="sel_tarea" >
+            <option value="">Seleccionar tarea</option>
+        </select>
+
+        <label>Área</label>
+        <select id="area_txt" name="area_slug" disabled>
+            <option value="">Seleccionar un área</option> <!-- No lleva value -->
+            <option value="contratos">Contratos</option>
+            <option value="ges_tramites">Gestión y Trámites</option>
+            <option value="IMPI">IMPI</option>
+            <option value="INVEA">INVEA</option>
+            <option value="mon_normativo">Monitoreo Normativo</option>
+            <option value="REPUVE">REPUVE</option>
+            <option value="PROFECO">PROFECO</option>
+            <option value="pro_civil">Protección Civil</option>
+            <option value="SEMOVI">SEMOVI</option>
+            <option value="TIC">TIC</option>
+            <option value="vinc_pro_especiales">Vinculación y Proyectos especiales</option>
+            <!-- agrega las que necesites -->
+        </select>
+
+
+        <label>Archivo</label>
+        <input type="file" id="archivo" name="archivo" required>
+
+        <div class="row actions" style="margin-top:10px;">
+        <button type="button" onclick="loadContent('documentos.html')">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar Documento</button>
+        </div>
+    </form>
+    
+    <script src="form_SubirDocumentos.js"></script>
+</section>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Usuarios</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .users-page { padding: 8px 6px 24px; }
+        .users-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+        .users-head h1 { margin:0; }
+        .table { width:100%; border-collapse:collapse; }
+        .table th, .table td { padding:10px 12px; border-bottom:1px solid #eee; text-align:left; }
+        .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+        .pill.ok { background:#e8f7ee; color:#117a37; }
+        .pill.muted { background:#f1f2f4; color:#6b7280; }
+        .actions { display:flex; gap:8px; }
+        .btn, .btn-sm { padding:8px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:600; }
+        .btn { background:#4158e5; color:#fff; }
+        .btn:hover { filter:brightness(0.95); }
+        .btn-sm { padding:6px 10px; }
+        .btn-plain { background:#eef2ff; color:#3b4bcc; }
+        .btn-plain:hover { filter:brightness(0.96); }
+        .btn-danger { background:#fee2e2; color:#b91c1c; }
+        .btn-danger:hover { filter:brightness(0.96); }
+
+        /* Modal */
+        .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,.35); z-index:50; }
+        .modal.show { display:flex; }
+        .modal .card{background:#fff; width:420px; max-width:92vw; border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.15);}
+        .modal h3 { margin:0 0 10px; }
+        .form-row { margin-bottom:10px; }
+        .form-row label { display:block; margin-bottom:4px; font-weight:600; }
+        .input, .select{width:100%; padding:8px 10px; border:1px solid #e5e7eb; border-radius:8px;}
+        .modal-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:8px;}
+    </style>
+</head>
+<body>
+    <div class="users-page">
+        <div class="users-head">
+            <div>
+                <h1>Administración de Usuarios</h1>
+                <div class="muted">Gestiona los usuarios del sistema.</div>
+            </div>
+            <button id="btn-nuevo" class="btn">Nuevo Usuario</button>
+        </div>
+
+        <div class="box">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombres</th>
+                        <th>Usuario</th>
+                        <th>Estado</th>
+                        <th style="width:190px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuarios-tbody">
+                    <tr><td colspan="4" class="muted">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal-user" class="modal" aria-hidden="true">
+        <div class="card">
+            <h3>Nuevo Usuario</h3>
+            <form id="form-user">
+                <div class="form-row">
+                    <label for="u-nombre">Nombre</label>
+                    <input id="u-nombre" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="u-usuario">Usuario</label>
+                    <input id="u-usuario" class="input" autocomplete="username" required>
+                </div>
+                <div class="form-row">
+                    <label for="u-pass">Contraseña</label>
+                    <input id="u-pass" class="input" type="password" autocomplete="new-password" required>
+                </div>
+                <div class="form-row">
+                    <label for="u-estado"></label>
+                    <select id="u-estado" class="select">
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel" class="btn-plain">Cancelar</button>
+                    <button type="submit" class="btn">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="base.js"></script>
+    <script src="usuarios.js"></script>
+</body>
+</html>

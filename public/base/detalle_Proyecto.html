@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Proyecto</title>
+    <link rel="stylesheet" href="base.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="header-inline">
+            <h1 id="nom_proyectos"></h1>
+            <div class="actions">
+                <button id="btn-back" class="btn">← Volver</button>
+                <button id="btn-descartar" class="btn">🗑️ Descartar</button>
+                <br><br>
+            </div>
+        </div>
+        <!-- <p id="desc_proyecto"></p> -->
+
+        <div class="grid">
+            <!-- Columna principal -->
+            <div class="col-main">
+                <section class="card">
+                    <h3>Detalles del Proyecto</h3>
+                    <p id="desc_proyecto"></p>
+                    <div class="info-gral" style="display: flex; gap: 24px;">
+                        <div><strong>Fechas</strong><div><span id="fecha_inicio"></span> - <span id="fecha_termino"></span></div></div>
+                        <div><strong>Equipo</strong><div id="nom_equipo"></div></div>
+                    </div>
+                    <!-- <div class="progreso-head" style="margin-top: 14px;">
+                        <span>Progreso del Proyecto</span>
+                        <span id="porcentaje-progreso">0%</span>
+                    </div> -->
+                    <!-- <div class="barra-progreso"><div id="barra-progreso" class="progreso-barra"></div></div> -->
+                </section>
+
+                <section class="card">
+                    <div class="header-inline">
+                        <h2>Tareas del Proyecto</h2>
+                        <button id="btn-nueva-tarea" class="btn btn-primary" onclick="crearTareaDesdeProyecto()">Nueva Tarea</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr><th>Tarea</th><th>Estado</th><th>Vencimiento</th><th>Horas</th><th>Asignado a</th></tr>
+                        </thead>
+                        <tbody id="tabla-tareas"></tbody>
+                    </table>
+                </section>
+
+                <section class="card">
+                    <h3>Comentarios</h3>
+                    <div id="lista-comentarios"></div>
+                    <textarea id="nuevo-comentario" placeholder="Escribe un comentario...."></textarea>
+                    <div style="text-align: right; margin-top: 8px;">
+                        <button id="btn-comentar" class="btn btn-primary">Comentar</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Columna lateral -->
+            <aside class="col-side">
+                <section class="card">
+                    <div class="card">
+                        <div class="card__header">
+                          <h3>Descripción de datos</h3>
+                          <button id="btn-edit-meta" class="btn--link">Editar</button>
+                        </div>
+
+                        <div class="card__body">
+                          <p><strong>Estado:</strong> <span id="estado">—</span></p>
+                          <p><strong>Prioridad:</strong> <span id="prioridad">—</span></p>
+                          <p><strong>Área:</strong> <span id="area-legal">—</span></p>
+                        </div>
+                      </div>
+                </section>
+
+                <section class="card">
+                    <div class="card__header">
+                      <h3>Documentos del Proyecto</h3>
+                      <a id="btn-docs-todos" class="btn--link" href="documentos.html">Ver todos</a>
+                    </div>
+                    <div class="card__body">
+                      <ul id="lista-documentos" style="list-style:none; padding-left:0; margin:0;"></ul>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <script src="detalle_Proyecto.js"></script>
+</body>
+</html>

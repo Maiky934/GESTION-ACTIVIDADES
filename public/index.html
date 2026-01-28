@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JURIDÍCO-HW</title>
+
+    <link rel="icon" href="/img/favicon2.ico?v=1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon2-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon2-32.png">
+
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <!-- Contenedor principal -->
+    <div class="container1">
+        <!-- Título de la página -->
+        <header class="header">
+            <h1>GESTIÓN JURIDÍCO-HW</h1>
+        </header>
+
+        <!-- Contenedor de inicio de sesión -->
+        <div class="login-container">
+            <!-- Logotipo -->
+            <div class="logo">
+                <img src="/img/LOGO HW.png" alt="Logo"> <!-- /assets/images/LOGO HW.png   /assets/images/LOGO-HD-HW.jpeg-->
+            </div>
+            <!-- Formulario de inicio de sesión -->
+            <form id="login-form">
+                <h2>Iniciar sesión</h2>
+                <div class="form-group">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" name="usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="contraseña">Contraseña:</label>
+                    <input type="password" id="contraseña" name="contraseña" required>
+                </div>
+                <button type="submit" class="login-button">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Referenciar el archivo externo -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/login.js"></script>
+</body>
+</html>

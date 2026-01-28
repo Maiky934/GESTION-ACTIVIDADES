@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+    <link rel="stylesheet" href="base.css">
+</head>
+
+<body>
+    <div class="box">
+        <div class="header-bar">
+            <h2>Reportes de Proyectos</h2>
+            <p class="sub">Un resumen por área con sus proyectos y tareas.</p>
+            <div class="controls">
+                <input type="text" id="buscar-reporte" class="search-input" placeholder="Buscar por área, proyecto o tarea">
+                <!-- <select id="areas-filter" multiple class="multi" title="Elige áreas a incluir">
+                    Opciones dinámicas
+                </select> -->
+                <button id="btn-pdf" class="btn-primary">Generar Reporte General</button>
+
+                <!-- Selector y botón para solo un área -->
+                <select id="area-pdf" class="multi" title="Reporte por área">
+                    <option value="">Reporte por área</option>
+                </select>
+                <button id="btn-pdf-area" class="btn-primary">Generar reporte especifico        </button>
+            </div>
+
+            <!-- Indice de áreas -->
+            <div id="areas-nav"></div>
+        </div>
+
+        <table class="table reporte-table">
+            <thead>
+              <tr>
+                <th>Área</th>
+                <th>Proyecto</th>
+                <th>Estado</th>
+                <th>Prioridad</th>
+                <th>Tarea</th>
+                <th>Vencimiento</th>
+                <th>Responsable</th>
+                <!-- <th>Horas</th> -->
+                <th>Estatus</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-reporte"></tbody>
+        </table>
+
+        <div id="pdf-reporte-juridico" style="display: none;"></div> <!-- Inicio y Cierre de impresión del PDF -->
+    </div>
+
+    <script src="/html2pdf/html2pdf.bundle.min.js"></script>
+    <script src="reportes.js" defer></script>
+</body>
+</html>
+ 

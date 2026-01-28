@@ -1,0 +1,14 @@
+COLORES DEL MENU DE GESTION
+
+MONITOREO INFORMATIVO:                      0081CC
+CONTRATOS:                                  4BA625
+IMPI:                                       73CC00
+REPUVE:                                     FED11E
+PROFECO:                                    FFA520
+INVEA:                                      FF741F
+PROTECCION CIVIL:                           CC0001
+SEMOVI:                                     7A0001
+VINCULACIONES Y PROTECTOS ESPECIALES:       2A0A33
+TIC´S:                                      8F1EAE
+CONTABILIDAD DIVERSA:                       1700AB
+GESTION Y TRAMITES:                         5170FF

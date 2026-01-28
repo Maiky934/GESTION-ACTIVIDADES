@@ -1,0 +1,27 @@
+<section class="box">
+    <div class="header-bar">
+        <h2>Proyectos</h2>
+        <p class="sub">Gestiona todos los proyectos del área legal.</p>
+        <div class="controls">
+            <input type="text" id="buscar-proyecto" placeholder="Buscar proyectos..." class="search-input">
+            <button class="btn-primary" onclick="loadContent('form_ProyectoNuevo.html')">Nuevo Proyecto</button>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre del Proyecto</th>
+                <th>Área</th>
+                <th>Estado</th>
+                <!-- <th>Progreso</th> -->
+                <th>Prioridad</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-proyectos-listado">
+            <!-- Se rellena con el JS -->
+        </tbody>
+    </table>
+
+    <script src="proyectos.js"></script>
+</section>

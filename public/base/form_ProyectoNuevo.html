@@ -1,0 +1,81 @@
+<section class="box">
+    <button onclick="loadContent('proyectos.html')" class="btn-back">← Volver</button>
+    <h2>Crear Nuevo Proyecto</h2>
+    <p class="sub">Complete el formulario para agregar un nuevo proyecto.</p>
+
+    <form id="form-nuevo-proyecto">
+        <label>Nombre del Proyecto</label>
+        <input type="text" id="nom_proyectos" placeholder="Ej. Revisión de Contratos 2025" maxlength="100" required>
+
+        <label>Descripción del Proyecto</label>
+        <textarea id="desc_proyecto" placeholder="Describe brevemente el proyecto..." maxlength="320" required></textarea>
+
+        <div class="row space-between">
+            <div>
+                <label>Fecha de Inicio</label>
+                <input type="date" id="fecha_inicio">
+            </div>
+            <div>
+                <label>Fecha de Término</label>
+                <input type="date" id="fecha_termino">
+            </div>
+        </div>
+
+        <!-- Diferntes Areas -->
+        <label>Área Legal</label>
+        <select id="area-legal">
+            <option value="">Seleccionar un área</option> <!-- No lleva value -->
+
+            <option value="contratos">Contratos</option>
+            <option value="ges_tramites">Gestión y Trámites</option>
+            <option value="IMPI">IMPI</option>
+            <option value="INVEA">INVEA</option>
+            <option value="mon_normativo">Monitoreo Normativo</option>
+            <option value="REPUVE">REPUVE</option>
+            <option value="PROFECO">PROFECO</option>
+            <option value="pro_civil">Protección Civil</option>
+            <option value="SEMOVI">SEMOVI</option>
+            <option value="TIC">TIC</option>
+            <option value="vinc_pro_especiales">Vinculación y Proyectos especiales</option>
+            <option value="conta_diversa">Contabilidad diversa</option>
+            <option value="Diversa">Diversa</option>
+        </select>
+
+        <!-- Personas Encargadas -->
+        <label>Equipo Asignado</label>
+        <select id="nom_equipo" multiple size="10" > <!-- Cantidad maxima por proyecto que se puede agregar -->
+            <option value="" disabled>Cargando...</option>
+        </select>
+        <small style="color: #6b7280;display:block;margin-top:0.25rem;">
+            Puedes elegir varias personas.
+        </small>
+
+        <!-- Tipo de Prioridades -->
+        <div class="row">
+            <div>
+                <label>Prioridad</label>
+                <select id="prioridad">
+                    <option value="alta">Alta</option>
+                    <option value="media">Media</option>
+                    <option value="baja">Baja</option>
+                </select>
+            </div>
+            <div>
+                <label>Estado</label>
+                <select id="estado">
+                    <option value="en_proceso">En proceso</option>
+                    <option value="en_espera">En espera</option>
+                    <option value="finalizado">Finalizado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row actions">
+            <button type="button" onclick="loadContent('proyectos.html')">Cancelar</button>
+            <button type="submit" class="btn-primary">Crear Proyecto</button>
+        </div>
+    </form>
+</section>
+
+<script src="base.js"></script>
+<script src="form_ProyectoNuevo.js"></script>

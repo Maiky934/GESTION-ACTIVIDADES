@@ -1,0 +1,80 @@
+<!-- Barra de acciones -->
+<div class="logout-bar">
+  <button id="btn-salir" class="btn-logout" title="Cerrar sesión">Salir</button>
+</div>
+
+<style>
+  .logout-bar{ display:flex; justify-content:flex-end; margin:8px 0 16px; }
+  .btn-logout{
+    background:#ef4444; color:#fff; border:0; border-radius:10px;
+    padding:8px 14px; cursor:pointer; font-weight:600;
+  }
+  .btn-logout:hover{ filter:brightness(0.92); }
+</style>
+
+<section class="dashboard-cards">
+    <div class="card">
+      <strong id="areas-activas">--</strong>
+      <span>Áreas Activas<br><small>Total de áreas</small></span>
+    </div>
+    <div class="card">
+      <strong id="proyectos-activos">--</strong>
+      <span>Proyectos Activos<br><small id="proyectos-finalizados">--</small></span>
+    </div>
+    <div class="card">
+      <strong id="tareas-vencer">--</strong>
+      <span>Tareas por Vencer<br><small>En los próximos 7 días</small></span>
+    </div>
+    <div class="card">
+      <strong id="colaboradores">--</strong>
+      <span>Colaboradores<br><small id="colaboradores-nuevos">--</small></span>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="box">
+      <h2>Resumen de Proyectos</h2>
+      <p class="sub">Un vistazo rápido al estado de los proyectos activos.</p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Proyecto</th>            
+            <th>Prioridad</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-proyectos">
+          <!-- Rellenado dinámicamente con JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  
+    <div class="box">
+      <h2>Resumen de Tareas</h2>
+      <p class="sub">Un vistazo rápido a las tareas activas.</p>
+      <table class="table">
+        <thead>
+          <tr><th>Tarea</th><th>Proyecto</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tabla-tareas">
+          <!-- Rellenado dinámicamente con JavaScript -->
+        </tbody>
+      </table>
+    </div>
+</section>
+
+<section class="box">
+    <h2>Vencimientos Próximos</h2>
+    <p class="sub">Tareas que requieren atención inmediata.</p>
+    <table class="table">
+      <thead>
+        <tr><th>Tarea</th><th>Proyecto</th><th>Fecha Límite</th><th>Responsable</th></tr>
+      </thead>
+      <tbody id="tabla-vencimientos">
+        <!-- Rellenado dinámicamente con JavaScript -->
+      </tbody>
+    </table>
+</section>
+
+<!-- <td>${horas}</td> -->
+ <!-- <th>Horas</th> -->

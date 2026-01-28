@@ -1,0 +1,110 @@
+<link rel="stylesheet" href="base.css">
+<section class="box">
+    <button onclick="loadContent('tareas.html')" class="btn-back"> Volver</button>
+    <h2>Proyecto</h2>
+    
+
+    <form id="form-nueva-tarea">
+        <!-- Checar dinamicamente si se pueden poner los proyectos creados -->
+        <select id="proyecto_id" name="proyecto_id" disabled>
+            <option value="">Seleccionar un proyecto</option>
+            <option value="proyecto"></option>
+            <option value=""></option>
+            <option value=""></option>
+        </select>
+
+        <label>Titulo de la Tarea</label>
+        <input type="text" id="nom_tarea" placeholder="Ej. Redactar borrador inicial.">
+
+        <div class="row space-between">
+            <div>
+                <label>Fecha de Inicio</label>
+                <input type="date" id="fe_inicio_tareas" disabled>
+            </div>
+            <div>
+                <label>Fecha de Término</label>
+                <input type="date" id="fe_termino_tareas">
+            </div>
+        </div>
+
+        <label>Colaborador Asignado</label>
+        <select id="colaborador_asignado" disabled>
+            <option value="">Seleccionar un colaborador</option>
+            <option value="Alexis">Alexis</option> <!-- Posibles 10 nombres Diferentes -->
+            <option value="Antonio">Antonio</option> 
+            <option value="Gerardo">Gerardo</option> 
+            <option value="Irving">Irving</option> 
+            <option value="Josue">Josue</option> 
+            <option value="Mauricio">Mauricio</option> 
+            <option value="Miguel">Miguel</option> 
+            <option value="Nallely">Nallely</option> 
+            <option value="Rodolfo">Rodolfo</option> 
+            <option value="Victor">Victor</option>
+        </select>
+
+        <div class="row">
+            <div>
+                <label>Estatus de la Tarea</label>
+                <select id="estatus_tarea">
+                    <option value="">Inicio</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="en_revision">En revisión</option>
+                    <option value="completada">Finalizado</option>
+                </select>
+            </div>
+            <div>
+                <label>Horas Invertidas</label>
+                <input type="number" id="horas_invertidas" min="0" value="" class="row">
+            </div>
+        </div>
+
+        <!-- Barra de porcentaje -->
+        <div>
+            <label id="avanceLabel" for="avanceTarea">Porcentaje de Avance (0%)</label><br>
+            <input type="range" id="avanceTarea" min="0" max="100" step="1" value="0" class="input-range">
+        </div>
+
+        <section class="card" style="margin-top:16px; padding:16px; border-radius:12px;">
+            <h2 style="margin-top:0;">Comentarios</h2>
+            <div id="lista-comentarios"></div>
+          
+            <textarea id="nuevo-comentario-tarea"
+                      placeholder="Escribe un comentario..."
+                      rows="3"></textarea>
+          
+            <div style="text-align:right; margin-top:8px;">
+              <button id="btn-comentar-tarea" class="btn btn-primary">Comentar</button>
+            </div>
+        </section>
+
+        <div class="row acions">
+            <button type="submit" class="btn-primary">Actualizar Tarea</button>
+        </div>
+    </form>
+
+    <!-- Documentos (placeholder visual) -->
+        <section class="card" style="margin-top:16px; padding:16px; border-radius:12px;">
+            <div class="header-inline" style="display:flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin:0;">Documentos de la Tarea</h2>
+                <!-- <a id="link-subir-doc" class="btn btn-primary" href="#">Subir Documentos</a>
+                <script>
+                    (function () {
+                        const idTarea = new URLSearchParams(location.search).get('id');
+                        const a = document.getElementById('link-subir-doc');
+                        const url = idTarea && /^\d+$/.test(idTarea)
+                            ? `form_SubirDocumentos.html?tarea_id=${encodeURIComponent(idTarea)}`
+                            : `form_SubirDocumentos.html`;
+                        // Por si alguien abre en nueva pestaña:
+                        a.setAttribute('data-url', url);
+                        a.addEventListener('click', (e) => { e.preventDefault(); loadContent(url); });
+                    })();
+                </script> -->
+            </div>
+            <div id="docs-tarea" class="mt-2"></div>
+        </section>
+</section>
+
+    <script src="detalle_Tarea.js"></script>
+</body>
+</html>

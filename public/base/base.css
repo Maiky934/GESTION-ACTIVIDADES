@@ -1,0 +1,815 @@
+/* ================================================================ */
+/* Diseños de la parte pinrcipal */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 220px;
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.logo {
+    font-size: 18px;
+    color: #4b4be1;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 1rem;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ================================================================ */
+/* Ubicacion de CONFIGURACIÖN */
+.sidebar-footer {
+    font-size: 14px;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+.sidebar-footer a {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.content {
+    margin-left: 220px;
+    padding: 2rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Animación de los botones de las diferentes secciones */
+.menu a.active {
+    font-weight: bold;
+    color: #4b4be1;
+}
+
+/* ================================================================ */
+/* Diseños de la sección de Panel */
+.dashboard-cards {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1rem;
+    flex: 1;
+    min-width: 200px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card strong {
+    font-size: 20px;
+    color: #4b4be1;
+}
+
+.card span {
+    font-size: 14px;
+    color: #777;
+}
+
+.dashboard-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    min-width: 300px;
+}
+
+.sub {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 1rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.teg {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.tag-red {
+    background: #ffe3e3;
+    color: #c70000;
+}
+
+.tag-yellow {
+    background: #ffefba;
+    color: #a86f00;
+}
+
+.tag-pink {
+    background: #fcd6ff;
+    color: #8f0077;
+}
+
+/* ================================================================ */
+/* Estilo del apartado de proyectos */
+.header-ber {
+    margin-bottom: 1rem;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    min-width: 220px;
+}
+
+.btn-primary {
+    background: #4b4be1;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #3a3acb;
+}
+
+.progress-bar {
+    width: 100%;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 8px;
+}
+
+.progress-bar-inner {
+    height: 100%;
+    background: #4b4be1;
+}
+
+/* Etiquetas */
+.chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+/* Estados */
+.chip--estado { }
+.chip--enproceso { background: #e8f0ff; color: #2c5af7; border-color: #cfe0ff; }
+.chip--en_espera { background: #fff4e5; color: #aa6b00; border-color: #ffe3bd; }
+.chip--finalizado { background: #eaffea; color: #1a7f37; border-radius: #c9f2cf; }
+
+/* Prioridad */
+.chip--prioridad { 
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    white-space: nowrap;
+ }
+.chip--p-alta { background: #fdeaea; color: #b91c1c; border-color: #f5b4b4; }
+.chip--p-media { background: #fff7e6; color: #b45309; border-color: #ffe0b3; }
+.chip--p-baja { background: #e8f7ed; color: #15803d; border-color: #bfe8cc; }
+.chip--p-neutral { background: #f3f4f6; color: #6b7280; border-color: #e5e7eb; }
+
+/* Progreso */
+.progress {
+    height: 8px;
+    background: #f1f3f5;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 140px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.progress_bar {
+    height: 100%;
+    background: #4b4be1;
+    border-radius: 8px 0 0 8px;
+    transition: width .3s ease;
+}
+
+.progress_text {
+    font-size: 12px;
+    color: #555;
+    vertical-align: middle;
+}
+
+/* ================================================================ */
+/* Diseño de creación de PROYECTO */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.space-between > div:not(:first-child) {
+    margin-left: 2rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.row > div {
+    flex: 1;
+    min-width: 200px;
+}
+
+.actions {
+    justify-content: flex-end;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: #4b4be1;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+/* Enlace de detalle de proyecto */
+.link-proyecto {
+    --link: #4b4be1;
+    --link-hover: #3a3acb;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+
+    position: relative;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transition: color 0.2s ease, transform 0.05s ease;
+}
+
+/* Evitar el color morado de visitado */
+.link-proyecto:visited{ color: var(--link); }
+
+/* Subrayado animado */
+.link-proyecto::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 2px; width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+    opacity: 0.05;
+}
+
+/* Flecha decorativa */
+.link-proyecto::before{
+    content: "↗";
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    aria-hidden: true;
+}
+
+/* Hover / focus visibles */
+@media (hover:hover){
+    .link-proyecto:hover{
+        color: var(--link-hover);
+    }
+    .link-proyecto:hover::after{
+        transform: scaleX(1);
+    }
+    .link-proyecto:hover::before{
+        opacity: 0.6;
+        transform: translateX(0);
+    }
+}
+
+.link-proyecto:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(75, 75, 225, 0.25);
+    border-radius: 6px;
+}
+.link-proyecto:active{
+    transform: translateY(1px);
+}
+
+/* Limitar el ancho de la primera columna para elipsis limpias */
+.table td:first-child{ max-width: 280px; }
+
+/* ================================================================ */
+/* Diseño de el apartado de TAREAS */
+/* Barra de porcentaje */
+.input-range {
+    width: 100%;
+    accent-color: #3f3fbf; /* o tu color principal */
+}
+
+/* Formato para el listado de las tareas */
+.link-tarea{
+    --link: #4b4be1;
+    --link-hover: #3a3acb;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+
+    position: relative;
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transition: color 0.2s ease, transform 0.05s ease;
+}
+.link-tarea:visited { color: var(--link); }
+
+/* Subrayado animado */
+.link-tarea::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    height: 2px; width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+    opacity: 0.05s;
+}
+
+/* Flecha decorativa */
+.link-tarea::before{
+    content: "→";
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    aria-hidden: true;
+}
+
+@media (hover:hover){
+    .link-tarea:hover{ color: var(--link-hover); }
+    .link-tarea:hover::after{ transform: scaleX(1); }
+    .link-tarea:hover::before{ opacity: 0.6; transform: translateX(0); }
+}
+
+.link-tarea:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(75, 75, 225, 0.25);
+    border-radius: 6px;
+}
+.link-tarea:active{ transform: translateY(1px); }
+
+/* Limitar el ancho de la primera columna para elipsis limpias */
+/* .table td:first-child{ max-width: 260px; } */
+
+/* ====================================================== */
+/* Diseño de proyecto */
+/* Layout detalle */
+.contenedor{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+.grid{
+    display: grid;
+    grid-template-columns: 1fr 320px; gap: 16px;
+}
+.card{
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* Avatares */
+.avatar{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #eef;
+    color: #334;
+    font-weight: 700;
+    margin-right: 6px;
+}
+.avatar.sm{ 
+    width:28px; 
+    height:28px; 
+    font-size:12px; 
+    background:#eee; 
+}
+
+/* Chips / estados / prioridad */
+.chip{
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #f2f2f2;
+}
+.chip--alta{
+    background: #fde7e7;
+    color: #b00020;
+}
+.chip--media{
+    background: #fff3cd;
+    color: #8a6d3b;
+}
+.chip--baja{
+    background: #e7f5ff;
+    color: #0b5ed7;
+}
+.chip-estado.chip--en_proceso {
+    background: #e7f1ff;
+    color: #0b5ed7;
+}
+.chip-estado.chip--en_espera {
+    background: #fff3cd;
+    color: #8a6d3b;
+}
+.chip-estado.chip--finalizado {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+/* Apartade de Area */
+.chip--area{
+    display:inline-flex;
+    align-items:center;
+    white-space:nowrap;
+    padding:.28rem .6rem;
+    border-radius:999px;
+    font-size:.82rem;
+    font-weight:600;
+    line-height:1;
+    border:1px solid transparent;
+}
+/* Colores por area */
+.chip--a-contratos           { background:#ede9fe; color:#5b21b6; border-color:#ddd6fe; }
+.chip--a-ges_tramites        { background:#cffafe; color:#155e75; border-color:#a5f3fc; }
+.chip--a-impi      { background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+.chip--a-invea     { background:#e0f2fe; color:#0369a1; border-color:#bae6fd; }
+.chip--a-mon_normativo       { background:#f5f3ff; color:#6d28d9; border-color:#e9d5ff; }
+.chip--a-repuve              { background:#fef3c7; color:#92400e; border-color:#fde68a; }
+.chip--a-profeco             { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
+.chip--a-pro_civil           { background:#ecfccb; color:#3f6212; border-color:#d9f99d; }
+.chip--a-semovi              { background:#e2e8f0; color:#334155; border-color:#cbd5e1; }
+.chip--a-tic                 { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
+.chip--a-vinc_pro_especiales { background:#f0fdf4; color:#166534; border-color:#dcfce7; }
+/* Color neutral  */
+.chip--a-neutral             { background:#f3f4f6; color:#6b7280; border-color:#e5e7eb; }
+
+
+/* Progreso */
+.barra-progreso{
+    background: #f1f3f4;
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+}
+.progreso-barra{
+    height: 100%;
+    width: 0;
+    background: #4c6ef5;
+    transition: width 0.3s ease;
+}
+.progreso-head{
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+thead th {
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding: 10px 8px;
+}
+tbody td{
+    border-bottom: 1px solid #f3f3f3;
+    padding: 10px 8px;
+}
+
+/* Docs */
+.doc-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+.doc-name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Botones */
+.btn{
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.btn-primary{
+    background: #4c6ef5;
+    color: #fff;
+}
+.btn-light{
+    background: #f3f4f6;
+}
+
+/* Comentarios */
+.comentario{
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;   
+}
+textarea#nuevo-comentario{
+    width: 100%;
+    min-height: 80px;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* CSS diseño para el dashboard */
+.bar {
+    position: relative; height: 10px; background: #eee; border-radius: 999px;
+}
+.bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: var(--pct,0%);
+    background: #4f46e5;
+    border-radius: 999px;
+}
+.bar span {
+    margin-left: 8px;
+    font-size: 12px;
+    color: #374151;
+}
+
+/* ============================================= */
+/* Documentos estilos de la lista y botones */
+.link-doc{
+    --link: #4b4be1;
+    --link-hover: #3a3acb;
+    
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+    position: relative;
+    max-width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease, transform 0.05s ease;
+}
+.link-doc:visited{ color: var(--link); }
+.link-doc::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+    opacity: 0.85;
+}
+.link-doc::before{
+    content: "↗";
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+@media (hover:hover){
+    .link-doc:hover{ color:var(--link-hover); }
+    .link-doc:hover::after{ transform: scaleX(1); }
+    .link-doc:hover::before{ opacity: 0.6; transform: translateX(0); }
+}
+.link-doc:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(75,75,225,.25); border-radius:6px; }
+.link-doc:active{ transform: translateY(1px); }
+
+/* opcional para mantener elipsis limpia en la primer columna de la tabla */
+.table td:first-child{ max-width: 340px; }
+
+/* ============================================================ */
+/* Formato para los diferentes tipos de archivo */
+.chip{
+    display: inline-flex;
+    align-items: center;
+    padding: .28rem .6rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.chip--file{    background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+.chip--pdf{     background: #fdeaea; color: #b91c1c; border-color: #f5b4b4; }
+.chip--word{    background: #eaf2ff; color: #1d4ed8; border-color: #bfd7ff; }
+.chip--excel{   background: #e8f7ed; color: #15803d; border-radius:#bfe8cc; }
+
+/* ============================================================== */
+/* Boton "Ver" tipo de enlace */
+.btn{ display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; border-radius: .6rem; }
+.btn--link{
+    background: transparent; border: 0; color: #4b4be1; padding: .25rem .5rem; text-decoration: none;
+}
+.btn--link:hover{ background: rgba(75, 75, 225, 0.08); }
+.btn--link:focus-visible{ outline: none; box-shadow: 0 0 0 3px rgba(75, 75, 225, 0.25); border-radius: 0.5rem; }
+
+
+
+.btn--danger {
+    background: #e53935;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.btn-danger:hover {
+    background: #c62828;
+}
+
+/* ============================================== */
+/* Diseño de los reportes */
+.row-area td{
+    font-weight:700; background:#f6f7fb; border-top:2px solid #e7e9f2;
+}
+.row-proyecto td{
+    font-weight:600; background:#fbfcff;
+}
+.multi {
+    min-width: 240px;
+    max-width: 420px;
+    height: 40px;
+}
+.multi[multiple] { height: 40px; }
+.reporte-table td, .reporte-table th{ vertical-align: top; }
+.row-area, .row-proyecto, .reporte-table tr { page-break-inside: avoid; }
+.areas-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.chip--area2 {
+    border: 1px solid #d4d4d8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background: #f4f4f5;
+    cursor: pointer;
+}
+.chip--area2:hover {
+    background: #e4e4e7;
+}
+
+@media print {
+    .header-bar .controls { display: none !important; }
+    .sidebar, nav, .app-header { display:none !important; }
+    .box { box-shadow:none !important; border:none !important; }
+    a { color:#000; text-decoration:none; }
+}

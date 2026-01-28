@@ -1,0 +1,27 @@
+<section class="box">
+    <div class="header-bar">
+        <h2>Documentos</h2>
+        <p class="sub">Gestiona todos los documentos legales de la empresa.</p>
+        <div class="controls">
+            <input type="text" id="buscar-doc" class="search-input" placeholder="Buscar documento...">
+            <button class="btn-primary" onclick="loadContent('form_SubirDocumentos.html')">Subir Documento</button>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre del Documento</th>
+                <th>Tipo</th>
+                <th>Proyecto</th>
+                <th>Fecha de Carga</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-documentos-listado">
+            <!-- Se rellena en JS -->
+        </tbody>
+    </table>
+
+    <script src="documentos.js"></script>
+</section>

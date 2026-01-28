@@ -1,0 +1,82 @@
+INSTALACION DE NECESARIAS DE LIBRERIAS
+npm install dotenv express mysql2 body-parser cookie-parser jspdf
+
+npm init -y
+nginx -t
+systemctl reload nginx
+
+cd /etc/nginx/sites-available   +   ls      = Vista de archivos para conexiones usando nginx
+nano ges_hw
+ln -s /etc/nginx/sites-available/ges_hw /etc/nginx/sites-enabled/
+--   Aqui pones la logica de conexion   --              ln -s /etc/nginx/sites-available/atc
+
+nginx -t
+   
+service nginx reload
+systemctl reload nginx
+
+ufw status 
+  
+node server.js
+-----------------------------------------------------
+**   EJECUCION DE JS AUTOMATICO   **
+
+pm2 list    =   Muestra los procesos
+pm2 delete "nombre del proceso"
+pm2 start /root/Ges_HW/server.js --name Ges_HW --watch
+pm2 save
+pm2 startup
+
+♪ Comprobaciones finales ♪
+pm2 logs Ges_HW --lines 20
+ss -tlnp | grep 4005
+curl -I http://127.0.0.1:4005/
+
+
+pm2 start /root/Ges_HW/server.js
+
+____________________________________________________________________________________
+
+root@srv788311:~/Ges_HW# 
+root@srv788311:~/Ges_HW# node server.js
+[dotenv@17.2.1] injecting env (6) from .env -- tip: 📡 version env with Radar: https://dotenvx.com/radar
+🚀 Servidor escuchando en puerto 4005
+root@srv788311:~/Ges_HW# 
+root@srv788311:~/Ges_HW# pm2 start /root/Ges_HW/server.js
+[PM2] Starting /root/Ges_HW/server.js in fork_mode (1 instance)
+[PM2] Done.
+┌────┬───────────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id │ name          │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├────┼───────────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 7  │ server        │ default     │ 1.0.0   │ fork    │ 3147440  │ 0s     │ 0    │ online    │ 0%       │ 5.5mb    │ root     │ disabled │
+│ 0  │ sistema-rh    │ default     │ 1.0.0   │ fork    │ 3141932  │ 12m    │ 36   │ online    │ 0%       │ 77.9mb   │ root     │ disabled │
+└────┴───────────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+root@srv788311:~/Ges_HW# pm2 save
+[PM2] Saving current process list...
+[PM2] Successfully saved in /root/.pm2/dump.pm2
+root@srv788311:~/Ges_HW# 
+root@srv788311:~/Ges_HW# 
+root@srv788311:~/Ges_HW# nginx -t && systemctl reload nginx
+curl -I https://ges.sistemas-hw.com/
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+^Z
+[3]+  Stopped                 curl -I https://ges.sistemas-hw.com/
+root@srv788311:~/Ges_HW# pm2 describe Ges_HW
+[PM2][WARN] Ges_HW doesn't exist
+
+
+
+*************************************************************************************
+*   RUTA PARA LA CONEXION CON EL SUBDOMINIO     /etc/nginx/sites-available/ges_hw   *
+*************************************************************************************
+
+/etc/nginx/sites-available/
+atc.sistemas-hw.com  form  ges_hw  gestion.sistemas-hw.com  sistemas-hw.com
+
+Vista de Certificados https =  sudo certbot certificates
+
+****************************************************
+CONVERT_TZ(NOW(), '+00:00', '-06:00')
+****************************************************

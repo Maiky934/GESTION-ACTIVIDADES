@@ -1,0 +1,71 @@
+<section class="box">
+    <button onclick="loadContent('tareas.html')" class="btn-back">← Volver</button>
+    <h2>Crear Nueva Tarea</h2>
+    <p class="sub">Complete el formulario para agregar una nueva tarea.</p>
+
+    <form id="form-nueva-tarea">
+        <label>Proyecto</label>
+        <!-- Checar dinamicamente si se pueden poner los proyectos creados -->
+        <select id="proyecto_id" name="proyecto_id" required>
+            <option value="">Seleccionar un proyecto</option>
+        </select>
+
+        <label>Titulo de la Tarea</label>
+        <input type="text" id="nom_tarea" placeholder="Ej. Redactar borrador inicial." maxlength="255" required>
+
+        <div class="row space-between">
+            <div>
+                <label>Fecha de Inicio</label>
+                <input type="date" id="fe_inicio_tareas">
+            </div>
+            <div>
+                <label>Fecha de Término</label>
+                <input type="date" id="fe_termino_tareas">
+            </div>
+        </div>
+
+        <label>Colaborador Asignado</label>
+        <select id="colaborador_asignado">
+            <option value="" disabled>Cargando...</option>
+            
+        </select>
+
+        <div class="row">
+            <div>
+                <label>Estatus de la Tarea</label>
+                <select id="estatus_tarea">
+                    <option value="Inicio">Inicio</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="en_revision">En revisión</option> <!-- Checar -->
+                    <option value="completada">Completada</option>
+                </select>
+            </div>
+            <div>
+                <label>Horas Invertidas</label>
+                <input type="number" id="horas_invertidas" min="0" value="" class="row">
+            </div>
+        </div>
+
+        <!-- Barra de porcentaje -->
+        <div>
+            <label id="avanceLabel" for="avanceTarea">Porcentaje de Avance (0%)</label><br>
+            <input type="range" id="avanceTarea" min="0" max="100" step="1" value="0" class="input-range">
+        </div>
+
+        <label>Comentarios</label>
+        <textarea id="comen_tareas" placeholder="Añadir comentarios o notas relevantes sobre la tarea..." maxlength="255"></textarea>
+
+        <div class="row acions">
+            <button type="button" onclick="loadContent('tareas.html')">Cancelar</button>
+            <button type="submit" class="btn-primary">Crear Tarea</button>
+        </div>
+    </form>
+</section>
+
+<script src="base.js"></script>
+<script src="form_TareaNueva.js"></script>
+<script>
+    // Ejecuta la inicialización del formulario al cargar la vista
+    if (window.initFormNuevaTarea) window.initFormNuevaTarea();
+  </script>

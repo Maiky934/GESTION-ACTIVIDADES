@@ -1,0 +1,31 @@
+<section class="box">
+    <div class="header-bar">
+        <h2>Tareas</h2>
+        <p class="sub">Gestiona todas las teras de todos los proyectos.</p>
+        <div class="controls">
+            <!-- Barra de busqueda de Tareas --> 
+            <input type="text" id="buscar-tarea" class="search-input" placeholder="Buscar tarea...">
+            <button class="btn-primary" onclick="loadContent('form_TareaNueva.html')">Nueva Tarea</button>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tarea</th>
+                <th>Proyecto</th>
+                <th>Estado</th>
+                <th>Vencimiento</th>
+                <th>Horas Invertidas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-tareas-listado">
+            <!-- Se rellena en JS -->
+
+            <!-- Falta diseño para cuando se registre una tarea subir los archivos   -->
+        </tbody>
+    </table>
+</section>
+
+<script src="tareas.js"></script>

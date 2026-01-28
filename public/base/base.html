@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Juridico </title>
+
+    <link rel="icon" href="/img/favicon2.ico?v=1" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon2-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon2-32.png">
+
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <h2 class="logo">Centro Legal</h2>
+                <nav>
+                    <ul class="menu">
+                        <li><a href="#" onclick="loadContent('dashboard.html', this)">Panel</a></li>
+                        <li><a href="#" onclick="loadContent('proyectos.html', this)">Proyectos</a></li>
+                        <li><a href="#" onclick="loadContent('tareas.html', this)">Tareas</a></li>
+                        <li><a href="#" onclick="loadContent('documentos.html', this)">Documentos</a></li>
+                        <li><a href="#" onclick="loadContent('reportes.html', this)">Reportes</a></li>
+                        
+                    </ul>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <a id="link-config" href="#" onclick="loadContent('usuarios.html', this)">Configuración</a>
+            </div>
+        </aside>
+        <!-- En esta parte se crea dinamicamente el contenido -->
+        <main class="content" id="main-content">
+
+        </main>
+    </div>
+    <script src="base.js"></script>
+</body>
+</html>
